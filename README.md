@@ -1,6 +1,6 @@
 # CESMAC — Apoio à Aprendizagem (TDAH e Discalculia)
 
-Plataforma institucional de apoio pedagógico, acolhimento familiar e acompanhamento multidisciplinar para estudantes do **5º ao 9º ano** com **TDAH** e/ou **Discalculia**.
+Plataforma da matéria PEC de apoio pedagógico, acolhimento familiar e acompanhamento multidisciplinar para estudantes do **5º ao 9º ano** com **TDAH** e/ou **Discalculia**.
 
 A aplicação segue uma **arquitetura monolítica modular em camadas** com **Java 21 (Spring Boot)** e **PostgreSQL**, servindo na mesma porta tanto a interface web responsiva e acessível (**25 telas**) quanto a API REST segura (`/api/**`) e o streaming autenticado de documentos privados (`/arquivos/**`).
 
