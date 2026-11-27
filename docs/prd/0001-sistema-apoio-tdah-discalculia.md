@@ -1,6 +1,6 @@
 # PRD 0001: Sistema de Apoio a Alunos com TDAH e Discalculia
 
-- **Status:** Rascunho
+- **Status:** Aceito
 - **Data:** 2026-11-26
 - **Base de Requisitos:** Documento de Requisitos – Sistema de Apoio a Alunos com TDAH (Centro Universitário Cesmac)[cite: 1, 2]
 
