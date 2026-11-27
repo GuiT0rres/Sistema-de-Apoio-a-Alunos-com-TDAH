@@ -31,7 +31,7 @@ Caminho: `docs/prd/NNNN-titulo-em-kebab-case.md`, com o próximo número livre d
 ## Perfis de uso
 
 | Perfil | Quem é | O que precisa fazer |
-|---|---|---|
+| ------ | ------ | ------------------- |
 
 ## Requisitos funcionais
 
