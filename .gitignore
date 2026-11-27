@@ -1,0 +1,36 @@
+# Build Maven e artefatos Java
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# IDEs e editores
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Variáveis de ambiente, configs locais e uploads privados (LGPD)
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+storage-privado/
+uploads/
+*.log
+*.tmp

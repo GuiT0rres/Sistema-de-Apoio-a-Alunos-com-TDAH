@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CESMAC — Apoio à aprendizagem: painel individual de tecnologias assistivas (RF006).">
+  <title>Preferências de acessibilidade — CESMAC Apoio à aprendizagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-body" data-perfil-requerido="CRIANCA,PAIS">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="header-inner header-inner--fluid">
+      <div class="brand-group">
+        <button type="button" id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="app-sidebar">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <a href="index.html" class="brand-link" aria-label="CESMAC Centro Universitário — Página inicial">
+          <span class="brand-icon" aria-hidden="true"><img src="./assets/icons/book-open.svg" alt="" width="24" height="24"></span>
+          <span class="brand-text">
+            <strong class="brand-name">CESMAC</strong>
+            <span class="brand-subtitle">CENTRO UNIVERSITÁRIO</span>
+          </span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="platform-name">Apoio à aprendizagem</span>
+      </div>
+      <div class="header-actions">
+        <div class="a11y-control">
+          <button type="button" id="a11y-toggle" class="a11y-button" aria-expanded="false" aria-controls="a11y-menu" aria-haspopup="true">
+            <img src="./assets/icons/accessibility.svg" alt="" width="20" height="20" class="a11y-icon" aria-hidden="true">
+            <span>Acessibilidade</span>
+          </button>
+          <div id="a11y-menu" class="a11y-menu" role="dialog" aria-label="Opções de acessibilidade" hidden>
+            <p class="a11y-menu-title">Preferências de leitura</p>
+            <div class="a11y-option">
+              <span id="font-size-label" class="a11y-option-label">Tamanho do texto</span>
+              <div class="a11y-segmented" role="group" aria-labelledby="font-size-label">
+                <button type="button" class="a11y-choice" data-font-size="normal" aria-pressed="true">Padrão</button>
+                <button type="button" class="a11y-choice" data-font-size="large" aria-pressed="false">Maior</button>
+              </div>
+            </div>
+            <div class="a11y-option a11y-option-row">
+              <label for="high-contrast-toggle" class="a11y-option-label">Alto contraste</label>
+              <button type="button" id="high-contrast-toggle" class="a11y-switch" role="switch" aria-checked="false">
+                <span class="a11y-switch-thumb" aria-hidden="true"></span>
+                <span class="sr-only">Alternar alto contraste</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-control">
+          <button type="button" id="profile-menu-toggle" class="profile-trigger" aria-expanded="false" aria-controls="profile-menu" aria-haspopup="true">
+            <img src="./assets/icons/avatar.svg" alt="" width="34" height="34" class="profile-avatar">
+            <span class="profile-identity">
+              <strong class="profile-name">Usuário autenticado</strong>
+              <span class="profile-role">Sessão ativa</span>
+            </span>
+            <img src="./assets/icons/chevron-down.svg" alt="" width="14" height="14" aria-hidden="true">
+          </button>
+          <div id="profile-menu" class="profile-menu" role="menu" aria-label="Menu da conta" hidden>
+            <div class="profile-menu-header">
+              <strong>Usuário autenticado</strong>
+              <span>CESMAC · Apoio à aprendizagem</span>
+            </div>
+            <form action="/logout" method="POST" class="profile-menu-logout">
+              <button type="submit" class="profile-menu-item" role="menuitem">
+                <img src="./assets/icons/log-out.svg" alt="" width="16" height="16" aria-hidden="true">
+                <span>Sair com segurança</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Navegação do aluno">
+      <p class="sidebar-section-label">MEU ESPAÇO</p>
+      <nav class="sidebar-nav" aria-label="Módulos do aluno">
+        <a href="aluno-inicio.html" class="sidebar-link">
+          <img src="./assets/icons/library-big.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Materiais</span>
+        </a>
+        <a href="responsavel-suporte.html" class="sidebar-link">
+          <img src="./assets/icons/messages-square.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Pedir ajuda</span>
+        </a>
+        <a href="responsavel-agendamentos.html" class="sidebar-link">
+          <img src="./assets/icons/agendamentos.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Agendamentos</span>
+        </a>
+        <a href="aluno-notificacoes.html" class="sidebar-link">
+          <img src="./assets/icons/notificacoes.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Notificações</span>
+        </a>
+        <a href="acessibilidade.html" class="sidebar-link is-active" aria-current="page">
+          <img src="./assets/icons/accessibility.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Acessibilidade</span>
+        </a>
+      </nav>
+
+      <form action="/logout" method="POST" class="sidebar-logout-form">
+        <button type="submit" class="sidebar-logout-btn">
+          <img src="./assets/icons/log-out.svg" alt="" width="18" height="18" aria-hidden="true">
+          <span>Sair com segurança</span>
+        </button>
+      </form>
+    </aside>
+
+    <div class="workspace-content-wrap">
+      <main id="conteudo-principal" class="workspace-main">
+        <header class="page-header">
+          <nav aria-label="Caminho de navegação" class="breadcrumb">
+            <a href="aluno-inicio.html" class="breadcrumb-link">Meu espaço</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Acessibilidade</span>
+          </nav>
+          <h1 class="page-title">Um jeito confortável de aprender</h1>
+          <p class="page-subtitle">
+            Ajuste os 4 recursos de leitura e apoio para TDAH e Discalculia. Você pode mudar tudo quando quiser.
+          </p>
+        </header>
+
+        <form id="preferencias-assistivas-form" action="/api/assistiva/preferencias" method="POST" class="analysis-column">
+          <section class="flow-card" aria-labelledby="sec-leitura">
+            <h2 id="sec-leitura" class="flow-card-title">Leitura e aparência</h2>
+
+            <div class="pref-row">
+              <div>
+                <p class="doc-upload-title">Alto contraste</p>
+                <p class="doc-upload-meta">Use maior contraste entre texto e fundo.</p>
+              </div>
+              <label class="consent-row">
+                <input type="checkbox" name="altoContraste" class="consent-checkbox">
+                <span class="consent-label">Ativar alto contraste</span>
+              </label>
+            </div>
+
+            <div class="pref-row">
+              <div>
+                <label for="pref-fonte" class="doc-upload-title">Tamanho da fonte e espaçamento</label>
+                <p class="doc-upload-meta">Ajuste o conforto visual para leitura.</p>
+              </div>
+              <select id="pref-fonte" name="fonteEspacamento" class="form-input form-select" style="max-width: 240px;">
+                <option value="1">Padrão (16px)</option>
+                <option value="2">Grande (18px)</option>
+                <option value="3">Maior (20px)</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="flow-card" aria-labelledby="sec-apoios">
+            <h2 id="sec-apoios" class="flow-card-title">Apoios durante o estudo</h2>
+
+            <div class="pref-row">
+              <div>
+                <p class="doc-upload-title">Leitura por voz (Text-to-Speech)</p>
+                <p class="doc-upload-meta">Mostre a opção de ouvir textos nos materiais.</p>
+              </div>
+              <label class="consent-row">
+                <input type="checkbox" name="leitorTextoVoz" class="consent-checkbox">
+                <span class="consent-label">Ativar leitura por voz</span>
+              </label>
+            </div>
+
+            <div class="pref-row">
+              <div>
+                <p class="doc-upload-title">Suporte visual e calculadora</p>
+                <p class="doc-upload-meta">Mantenha os apoios de números disponíveis nos conteúdos vinculados.</p>
+              </div>
+              <label class="consent-row">
+                <input type="checkbox" name="suporteVisualCalculadora" class="consent-checkbox">
+                <span class="consent-label">Ativar suporte visual</span>
+              </label>
+            </div>
+          </section>
+
+          <div class="flow-actions-bar">
+            <button type="reset" class="btn-secondary">Restaurar padrão</button>
+            <button type="submit" class="btn-primary btn-primary--compact">Salvar preferências</button>
+          </div>
+        </form>
+
+        <footer class="workspace-footer">
+          <p class="footer-note">CESMAC · Educação inclusiva, com acolhimento e respeito.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/editar-guia.js" defer></script>
+  <script src="js/modulos-app.js" defer></script>
+</body>
+</html>

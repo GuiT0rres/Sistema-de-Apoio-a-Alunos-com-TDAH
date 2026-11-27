@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CESMAC — Apoio à aprendizagem: cadastro do responsável legal (RF002) com consentimento LGPD/ECA.">
+  <title>Cadastro do responsável — CESMAC Apoio à aprendizagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho Institucional -->
+  <header class="site-header">
+    <div class="header-inner header-inner--fluid">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="CESMAC Centro Universitário — Página inicial">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="./assets/icons/book-open.svg" alt="" width="24" height="24">
+          </span>
+          <span class="brand-text">
+            <strong class="brand-name">CESMAC</strong>
+            <span class="brand-subtitle">CENTRO UNIVERSITÁRIO</span>
+          </span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="platform-name">Apoio à aprendizagem</span>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="a11y-control">
+          <button
+            type="button"
+            id="a11y-toggle"
+            class="a11y-button"
+            aria-expanded="false"
+            aria-controls="a11y-menu"
+            aria-haspopup="true"
+          >
+            <img src="./assets/icons/accessibility.svg" alt="" width="20" height="20" class="a11y-icon" aria-hidden="true">
+            <span>Acessibilidade</span>
+          </button>
+
+          <div id="a11y-menu" class="a11y-menu" role="dialog" aria-label="Opções de acessibilidade" hidden>
+            <p class="a11y-menu-title">Preferências de leitura</p>
+            <div class="a11y-option">
+              <span id="font-size-label" class="a11y-option-label">Tamanho do texto</span>
+              <div class="a11y-segmented" role="group" aria-labelledby="font-size-label">
+                <button type="button" class="a11y-choice" data-font-size="normal" aria-pressed="true">Padrão</button>
+                <button type="button" class="a11y-choice" data-font-size="large" aria-pressed="false">Maior</button>
+              </div>
+            </div>
+            <div class="a11y-option a11y-option-row">
+              <label for="high-contrast-toggle" class="a11y-option-label">Alto contraste</label>
+              <button type="button" id="high-contrast-toggle" class="a11y-switch" role="switch" aria-checked="false">
+                <span class="a11y-switch-thumb" aria-hidden="true"></span>
+                <span class="sr-only">Alternar alto contraste</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="onboarding-flow">
+    <!-- Coluna de Orientação e Etapas -->
+    <aside class="onboarding-rail" aria-label="Etapas do cadastro com responsável">
+      <a href="index.html" class="rail-back-link">← Voltar para o acesso</a>
+
+      <div>
+        <h2 class="rail-intro-title">Um caminho de apoio começa aqui.</h2>
+        <p class="rail-intro-text">Vamos cuidar de cada etapa com você, no seu tempo.</p>
+      </div>
+
+      <ol class="stepper-list" aria-label="Progresso do cadastro">
+        <li class="stepper-item is-active" aria-current="step">
+          <span class="stepper-badge" aria-hidden="true">1</span>
+          <span class="stepper-label">Dados do responsável</span>
+        </li>
+        <li class="stepper-item">
+          <span class="stepper-badge" aria-hidden="true">2</span>
+          <span class="stepper-label">Aluno e documentos</span>
+        </li>
+        <li class="stepper-item">
+          <span class="stepper-badge" aria-hidden="true">3</span>
+          <span class="stepper-label">Análise e liberação</span>
+        </li>
+      </ol>
+
+      <div class="rail-callout" role="note">
+        <img src="./assets/icons/shield-check.svg" alt="" width="21" height="21" aria-hidden="true">
+        <div>
+          <p class="rail-callout-title">Acesso sujeito à validação</p>
+          <p class="rail-callout-text">O vínculo e os documentos serão conferidos pela equipe autorizada.</p>
+        </div>
+      </div>
+
+      <a href="#ajuda-cadastro" class="rail-back-link">Precisa de ajuda com o cadastro?</a>
+    </aside>
+
+    <!-- Formulário de Cadastro do Responsável (RF002) -->
+    <section class="onboarding-main" aria-labelledby="resp-page-title">
+      <header>
+        <p class="flow-kicker">CADASTRO COM RESPONSÁVEL</p>
+        <h1 id="resp-page-title" class="flow-title">Primeiro, os dados do responsável</h1>
+        <p class="flow-subtitle">
+          Você será a referência de contato e acompanhará o aluno na plataforma. Campos com * são obrigatórios.
+        </p>
+      </header>
+
+      <form id="cadastro-responsavel-form" class="onboarding-main" action="/api/cadastro/responsavel" method="POST" novalidate>
+        <section class="flow-card" aria-labelledby="sec-identificacao">
+          <div class="flow-card-header">
+            <h2 id="sec-identificacao" class="flow-card-title">Identificação e contato</h2>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="resp-nome" class="form-label">Nome completo *</label>
+              <input
+                type="text"
+                id="resp-nome"
+                name="nomeCompleto"
+                class="form-input"
+                maxlength="160"
+                autocomplete="name"
+                required
+                placeholder="Ex.: Mariana Oliveira Santos"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resp-cpf" class="form-label">CPF *</label>
+              <input
+                type="text"
+                id="resp-cpf"
+                name="cpf"
+                class="form-input"
+                data-mask="cpf"
+                inputmode="numeric"
+                maxlength="14"
+                required
+                placeholder="000.000.000-00"
+              >
+              <p class="field-hint">Informe um CPF válido com 11 dígitos.</p>
+            </div>
+          </div>
+
+          <p class="field-hint">
+            O CPF deve ser único e ter dígitos verificadores válidos, para evitar vínculos incorretos entre responsável e aluno.
+          </p>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="resp-email" class="form-label">E-mail *</label>
+              <input
+                type="email"
+                id="resp-email"
+                name="email"
+                class="form-input"
+                maxlength="160"
+                autocomplete="email"
+                required
+                placeholder="seuemail@exemplo.com"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resp-contato" class="form-label">Telefone com DDD *</label>
+              <input
+                type="tel"
+                id="resp-contato"
+                name="contato"
+                class="form-input"
+                data-mask="phone"
+                inputmode="tel"
+                maxlength="15"
+                autocomplete="tel"
+                required
+                placeholder="(82) 90000-0000"
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="flow-card" aria-labelledby="sec-endereco">
+          <div class="flow-card-header">
+            <h2 id="sec-endereco" class="flow-card-title">Endereço</h2>
+            <p class="flow-card-subtitle">Informe o CEP para preenchimento automático e complete o número.</p>
+          </div>
+
+          <div class="form-row-cep">
+            <div class="form-group">
+              <label for="resp-cep" class="form-label">CEP *</label>
+              <input
+                type="text"
+                id="resp-cep"
+                name="cep"
+                class="form-input"
+                data-mask="cep"
+                inputmode="numeric"
+                maxlength="9"
+                autocomplete="postal-code"
+                required
+                placeholder="57000-000"
+              >
+            </div>
+
+            <div class="cep-status" aria-live="polite">
+              <p id="cep-status-title" class="cep-status-title">Digite o CEP para buscar o endereço</p>
+              <p id="cep-status-note" class="cep-status-note">Você também pode preencher ou corrigir os campos manualmente.</p>
+            </div>
+          </div>
+
+          <div class="form-row-address">
+            <div class="form-group">
+              <label for="resp-logradouro" class="form-label">Logradouro *</label>
+              <input
+                type="text"
+                id="resp-logradouro"
+                name="logradouro"
+                class="form-input"
+                maxlength="160"
+                required
+                placeholder="Ex.: Rua das Acácias"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resp-numero" class="form-label">Número *</label>
+              <input
+                type="text"
+                id="resp-numero"
+                name="numero"
+                class="form-input"
+                maxlength="20"
+                required
+                placeholder="Ex.: 120"
+              >
+            </div>
+          </div>
+
+          <div class="form-row-locality">
+            <div class="form-group">
+              <label for="resp-bairro" class="form-label">Bairro *</label>
+              <input
+                type="text"
+                id="resp-bairro"
+                name="bairro"
+                class="form-input"
+                maxlength="100"
+                required
+                placeholder="Ex.: Farol"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resp-municipio" class="form-label">Município *</label>
+              <input
+                type="text"
+                id="resp-municipio"
+                name="municipio"
+                class="form-input"
+                maxlength="100"
+                required
+                placeholder="Ex.: Maceió"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resp-uf" class="form-label">UF *</label>
+              <select id="resp-uf" name="uf" class="form-input form-select" required>
+                <option value="" selected disabled>Selecione...</option>
+                <option value="AC">AC</option>
+                <option value="AL">AL</option>
+                <option value="AP">AP</option>
+                <option value="AM">AM</option>
+                <option value="BA">BA</option>
+                <option value="CE">CE</option>
+                <option value="DF">DF</option>
+                <option value="ES">ES</option>
+                <option value="GO">GO</option>
+                <option value="MA">MA</option>
+                <option value="MT">MT</option>
+                <option value="MS">MS</option>
+                <option value="MG">MG</option>
+                <option value="PA">PA</option>
+                <option value="PB">PB</option>
+                <option value="PR">PR</option>
+                <option value="PE">PE</option>
+                <option value="PI">PI</option>
+                <option value="RJ">RJ</option>
+                <option value="RN">RN</option>
+                <option value="RS">RS</option>
+                <option value="RO">RO</option>
+                <option value="RR">RR</option>
+                <option value="SC">SC</option>
+                <option value="SP">SP</option>
+                <option value="SE">SE</option>
+                <option value="TO">TO</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Consentimento LGPD e ECA obrigatório (RNF03 / ADR 0002) -->
+        <div class="consent-row">
+          <input
+            type="checkbox"
+            id="consentimento-lgpd"
+            name="consentimentoLgpdEca"
+            value="true"
+            class="consent-checkbox"
+            required
+          >
+          <label for="consentimento-lgpd" class="consent-label">
+            Autorizo expressamente o tratamento dos dados pessoais e dos documentos escolares e psicológicos do aluno menor sob minha responsabilidade, para validação do acesso e apoio pedagógico, conforme o Aviso de privacidade (LGPD e ECA).
+          </label>
+        </div>
+
+        <div id="responsavel-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="flow-actions-bar">
+          <p class="flow-status-note">
+            Status inicial: Pendente de Aprovação. Próxima etapa: vincular o aluno.
+          </p>
+          <button type="submit" class="btn-primary btn-primary--compact">
+            <img src="./assets/icons/arrow-right.svg" alt="" width="18" height="18" aria-hidden="true">
+            <span>Continuar e vincular aluno</span>
+          </button>
+        </div>
+      </form>
+
+      <footer class="workspace-footer">
+        <p class="footer-note">Cesmac • Educação inclusiva, com acolhimento e respeito.</p>
+        <nav class="footer-links" aria-label="Links institucionais">
+          <a href="#privacidade" class="footer-link">Privacidade e proteção de dados</a>
+          <span class="footer-separator" aria-hidden="true">·</span>
+          <a href="#ajuda" class="footer-link">Ajuda</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/lote1-cadastros.js" defer></script>
+</body>
+</html>

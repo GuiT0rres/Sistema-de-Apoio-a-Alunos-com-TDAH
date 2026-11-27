@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CESMAC — Apoio à aprendizagem: edição de guia orientativo para pais pela equipe multidisciplinar.">
+  <title>Editar guia orientativo — CESMAC Apoio à aprendizagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-body" data-perfil-requerido="EQUIPE_MULTIDISCIPLINAR">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho Institucional (reutilizando padrão de styles.css) -->
+  <header class="site-header">
+    <div class="header-inner header-inner--fluid">
+      <div class="brand-group">
+        <button
+          type="button"
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Abrir menu de navegação da equipe"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+
+        <a href="index.html" class="brand-link" aria-label="CESMAC Centro Universitário — Página inicial">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="./assets/icons/book-open.svg" alt="" width="24" height="24">
+          </span>
+          <span class="brand-text">
+            <strong class="brand-name">CESMAC</strong>
+            <span class="brand-subtitle">CENTRO UNIVERSITÁRIO</span>
+          </span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="platform-name">Apoio à aprendizagem</span>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="a11y-control">
+          <button
+            type="button"
+            id="a11y-toggle"
+            class="a11y-button"
+            aria-expanded="false"
+            aria-controls="a11y-menu"
+            aria-haspopup="true"
+          >
+            <img src="./assets/icons/accessibility.svg" alt="" width="20" height="20" class="a11y-icon" aria-hidden="true">
+            <span>Acessibilidade</span>
+          </button>
+
+          <div
+            id="a11y-menu"
+            class="a11y-menu"
+            role="dialog"
+            aria-label="Opções de acessibilidade"
+            hidden
+          >
+            <p class="a11y-menu-title">Preferências de leitura</p>
+
+            <div class="a11y-option">
+              <span id="font-size-label" class="a11y-option-label">Tamanho do texto</span>
+              <div class="a11y-segmented" role="group" aria-labelledby="font-size-label">
+                <button type="button" class="a11y-choice" data-font-size="normal" aria-pressed="true">Padrão</button>
+                <button type="button" class="a11y-choice" data-font-size="large" aria-pressed="false">Maior</button>
+              </div>
+            </div>
+
+            <div class="a11y-option a11y-option-row">
+              <label for="high-contrast-toggle" class="a11y-option-label">Alto contraste</label>
+              <button
+                type="button"
+                id="high-contrast-toggle"
+                class="a11y-switch"
+                role="switch"
+                aria-checked="false"
+              >
+                <span class="a11y-switch-thumb" aria-hidden="true"></span>
+                <span class="sr-only">Alternar alto contraste</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-control">
+          <button
+            type="button"
+            id="profile-menu-toggle"
+            class="profile-trigger"
+            aria-expanded="false"
+            aria-controls="profile-menu"
+            aria-haspopup="true"
+          >
+            <img src="./assets/icons/avatar.svg" alt="" width="34" height="34" class="profile-avatar">
+            <span class="profile-identity">
+              <strong class="profile-name">Beatriz Lima</strong>
+              <span class="profile-role">Equipe</span>
+            </span>
+            <img src="./assets/icons/chevron-down.svg" alt="" width="14" height="14" aria-hidden="true">
+          </button>
+
+          <div id="profile-menu" class="profile-menu" role="menu" aria-label="Menu da conta" hidden>
+            <div class="profile-menu-header">
+              <strong>Beatriz Lima</strong>
+              <span>Psicologia · CRP 15/00000</span>
+            </div>
+            <form action="/logout" method="POST" class="profile-menu-logout">
+              <button type="submit" class="profile-menu-item" role="menuitem">
+                <img src="./assets/icons/log-out.svg" alt="" width="16" height="16" aria-hidden="true">
+                <span>Sair com segurança</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ambiente Autenticado da Equipe Multidisciplinar -->
+  <div class="workspace-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Navegação da equipe multidisciplinar">
+      <p class="sidebar-section-label">ESPAÇO DA EQUIPE</p>
+
+      <nav class="sidebar-nav" aria-label="Módulos da equipe">
+        <a href="equipe-fila-validacao.html" class="sidebar-link">
+          <img src="./assets/icons/clipboard-check.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Validação de cadastros</span>
+        </a>
+        <a href="equipe-atendimentos.html" class="sidebar-link">
+          <img src="./assets/icons/messages-square.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Atendimentos</span>
+        </a>
+        <a href="equipe-gestao-usuarios.html" class="sidebar-link">
+          <img src="./assets/icons/users-round.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Usuários</span>
+        </a>
+        <a href="equipe-catalogo.html" class="sidebar-link">
+          <img src="./assets/icons/library-big.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Catálogo de materiais</span>
+        </a>
+        <a href="equipe-agendamentos.html" class="sidebar-link">
+          <img src="./assets/icons/agendamentos.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Agendamentos</span>
+        </a>
+        <a href="responsavel-notificacoes.html" class="sidebar-link">
+          <img src="./assets/icons/notificacoes.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Notificações</span>
+        </a>
+        <a href="equipe-guias.html" class="sidebar-link is-active" aria-current="page">
+          <img src="./assets/icons/guias-para-pais.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Guias para pais</span>
+        </a>
+      </nav>
+
+      <hr class="sidebar-divider">
+
+      <section class="sidebar-context" aria-label="Contexto de acesso autorizado">
+        <p class="sidebar-section-label">ACESSO AUTORIZADO</p>
+        <p class="sidebar-specialty">Psicologia</p>
+        <p class="sidebar-registry">CRP 15/00000</p>
+        <span class="demo-badge sidebar-role-badge">Equipe multidisciplinar</span>
+      </section>
+
+      <aside class="sidebar-comfort-card" aria-label="Mensagem de acolhimento">
+        <img src="./assets/icons/heart-handshake.svg" alt="" width="20" height="20" aria-hidden="true">
+        <p class="comfort-title">Você não está só.</p>
+        <p class="comfort-text">Cuidado também é escutar com atenção.</p>
+      </aside>
+
+      <!-- Encerramento de sessão exclusivamente via POST (OWASP A07) -->
+      <form action="/logout" method="POST" class="sidebar-logout-form">
+        <button type="submit" class="sidebar-logout-btn">
+          <img src="./assets/icons/log-out.svg" alt="" width="18" height="18" aria-hidden="true">
+          <span>Sair com segurança</span>
+        </button>
+      </form>
+    </aside>
+
+    <div class="workspace-content-wrap">
+      <main id="conteudo-principal" class="workspace-main">
+        <!-- Cabeçalho da Página -->
+        <header class="page-header">
+          <nav aria-label="Caminho de navegação" class="breadcrumb">
+            <a href="#equipe" class="breadcrumb-link">Equipe</a>
+            <span aria-hidden="true">/</span>
+            <a href="#guias-para-pais" class="breadcrumb-link">Guias para pais</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Editar G-001</span>
+          </nav>
+
+          <h1 class="page-title">Editar guia orientativo</h1>
+          <p class="page-subtitle">
+            Mantenha a linguagem objetiva, acolhedora e sem qualquer dado individual de alunos.
+          </p>
+        </header>
+
+        <!-- Identificação Editorial -->
+        <section class="editorial-meta" aria-label="Identificação editorial do guia">
+          <span id="guia-status-badge" class="status-pill is-published">Publicado</span>
+          <p class="editorial-meta-line">
+            Guia G-001 • Autora: Beatriz Lima (P-001) • última atualização:
+            <time datetime="2026-11-23T16:00">23/11/2026 às 16h</time>
+          </p>
+        </section>
+
+        <!-- Formulário de Edição e Publicação (RF010 / Spec 0005 / ADR 0002 / ADR 0004) -->
+        <form
+          id="editar-guia-form"
+          class="editor-form"
+          action="/api/equipe/guias/1"
+          method="POST"
+          enctype="multipart/form-data"
+          novalidate
+        >
+          <input type="hidden" name="guiaId" value="1">
+
+          <div class="editor-layout">
+            <!-- Coluna Principal: Conteúdo do Guia -->
+            <section class="editor-card" aria-labelledby="secao-conteudo-titulo">
+              <h2 id="secao-conteudo-titulo" class="sr-only">Conteúdo do guia orientativo</h2>
+
+              <div class="form-group">
+                <label for="guia-titulo" class="form-label">Título do artigo / guia *</label>
+                <input
+                  type="text"
+                  id="guia-titulo"
+                  name="titulo"
+                  class="form-input"
+                  maxlength="200"
+                  required
+                  placeholder="Digite o título do guia orientativo"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="guia-categoria" class="form-label">Categoria do tema *</label>
+                <select
+                  id="guia-categoria"
+                  name="categoriaTema"
+                  class="form-input form-select"
+                  required
+                >
+                  <option value="1" selected>Estratégias para TDAH na Rotina</option>
+                  <option value="2">Suporte à Discalculia no Lar</option>
+                  <option value="3">Direitos e Acessibilidade</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label id="guia-conteudo-label" for="guia-conteudo-editor" class="form-label">
+                  Conteúdo textual *
+                </label>
+
+                <div class="editor-toolbar" role="toolbar" aria-label="Formatação do artigo" aria-controls="guia-conteudo-editor">
+                  <button type="button" class="toolbar-btn" data-format="bold" aria-label="Aplicar negrito">Negrito</button>
+                  <button type="button" class="toolbar-btn" data-format="italic" aria-label="Aplicar itálico">Itálico</button>
+                  <button type="button" class="toolbar-btn" data-format="heading" aria-label="Formatar como subtítulo">Título</button>
+                  <button type="button" class="toolbar-btn" data-format="list" aria-label="Inserir lista com marcadores">Lista</button>
+                  <button type="button" class="toolbar-btn" data-format="link" aria-label="Inserir link externo seguro">Link</button>
+                </div>
+
+                <div
+                  id="guia-conteudo-editor"
+                  class="rich-editor"
+                  contenteditable="true"
+                  role="textbox"
+                  aria-multiline="true"
+                  aria-required="true"
+                  aria-labelledby="guia-conteudo-label"
+                  data-placeholder="Carregando conteúdo do guia orientativo..."
+                ></div>
+
+                <textarea
+                  id="guia-conteudo-textual"
+                  name="conteudoTextual"
+                  class="sr-only"
+                  required
+                  aria-hidden="true"
+                  tabindex="-1"
+                ></textarea>
+              </div>
+
+              <div class="form-group form-group--last">
+                <label for="guia-pdf-input" class="form-label">Arquivo PDF de apoio • opcional</label>
+                <div class="attachment-box">
+                  <a
+                    id="guia-pdf-atual"
+                    href="/arquivos/guias/1/anexo"
+                    class="attachment-link"
+                    aria-label="Baixar anexo atual via rota autenticada: rotina_em_pequenos_passos.pdf"
+                  >
+                    rotina_em_pequenos_passos.pdf • 3 páginas
+                  </a>
+                </div>
+                <input
+                  type="file"
+                  id="guia-pdf-input"
+                  name="ficheiroAnexo"
+                  accept=".pdf,application/pdf"
+                  class="sr-only"
+                >
+                <div class="attachment-actions">
+                  <button type="button" id="btn-substituir-pdf" class="btn-secondary">
+                    Substituir PDF
+                  </button>
+                  <span id="guia-pdf-hint" class="attachment-hint" aria-live="polite"></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Coluna Lateral: Configurações de Publicação -->
+            <aside class="publish-card" aria-labelledby="publicacao-titulo">
+              <h2 id="publicacao-titulo" class="publish-title">Publicação</h2>
+
+              <div class="form-group">
+                <label for="guia-autor" class="form-label">Autor profissional</label>
+                <input
+                  type="text"
+                  id="guia-autor"
+                  class="form-input form-input--readonly"
+                  placeholder="Carregando autoria..."
+                  readonly
+                  aria-readonly="true"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="guia-status" class="form-label">Status de publicação</label>
+                <select
+                  id="guia-status"
+                  name="statusPublicacao"
+                  class="form-input form-select"
+                  required
+                >
+                  <option value="1">Rascunho</option>
+                  <option value="2" selected>Publicado</option>
+                  <option value="3">Arquivado</option>
+                </select>
+              </div>
+
+              <ul class="status-legend" aria-label="Significado de cada status de publicação">
+                <li>Rascunho: visível apenas à equipe.</li>
+                <li>Publicado: disponível aos pais e à equipe.</li>
+                <li>Arquivado: oculto na central dos pais.</li>
+              </ul>
+
+              <!-- Área reservada para mensagens de retorno da validação ou API -->
+              <div
+                id="guia-feedback"
+                class="form-feedback"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                hidden
+              ></div>
+
+              <div class="publish-actions">
+                <button type="submit" id="btn-salvar-guia" class="btn-primary btn-primary--compact">
+                  <span class="btn-label">Salvar alterações</span>
+                </button>
+                <button type="button" id="btn-visualizar-guia" class="btn-secondary">
+                  Visualizar guia
+                </button>
+                <button type="button" id="btn-arquivar-guia" class="btn-secondary">
+                  Arquivar guia
+                </button>
+              </div>
+
+              <div class="info-callout" role="note" aria-labelledby="sem-exclusao-titulo">
+                <h3 id="sem-exclusao-titulo" class="info-callout-title">Sem exclusão física</h3>
+                <p class="info-callout-text">
+                  O arquivamento muda apenas o status. O artigo e a identificação de autoria são preservados.
+                </p>
+              </div>
+
+              <div class="publish-back-action">
+                <a href="#guias-para-pais" id="btn-voltar-guia" class="btn-secondary btn-secondary--link">
+                  Voltar sem salvar
+                </a>
+              </div>
+            </aside>
+          </div>
+        </form>
+
+        <p class="editorial-checklist">
+          Antes de salvar, confira: texto legível, categoria correta, autoria profissional e ausência de nomes ou documentos de alunos.
+        </p>
+
+        <footer class="workspace-footer">
+          <p class="footer-note">CESMAC · Educação inclusiva, com acolhimento e respeito.</p>
+          <nav class="footer-links" aria-label="Links institucionais">
+            <a href="#privacidade" class="footer-link">Privacidade e proteção de dados</a>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <a href="#ajuda" class="footer-link">Ajuda</a>
+          </nav>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal acessível para pré-visualização do guia -->
+  <dialog id="guia-preview-dialog" class="preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="preview-dialog-header">
+      <div>
+        <span id="preview-status-pill" class="status-pill is-published">Publicado</span>
+        <p id="preview-category" class="preview-category"></p>
+      </div>
+      <button type="button" id="btn-fechar-preview" class="btn-secondary btn-secondary--sm" aria-label="Fechar pré-visualização">
+        Fechar
+      </button>
+    </div>
+    <h2 id="preview-dialog-title" class="preview-title"></h2>
+    <p id="preview-author" class="preview-author"></p>
+    <div id="preview-content" class="preview-content"></div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/editar-guia.js" defer></script>
+</body>
+</html>

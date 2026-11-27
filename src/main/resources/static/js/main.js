@@ -317,7 +317,13 @@ function initLoginAndNavigation() {
     });
   }
 
-  // Dispara evento customizado para futura integração com rotas de cadastro por perfil
+  // Navegação dos perfis de primeiro acesso para as telas de cadastro
+  const perfilRoutes = {
+    RESPONSAVEL: '/cadastro-responsavel.html',
+    ALUNO: '/cadastro-aluno.html',
+    PROFISSIONAL: '/cadastro-profissional.html',
+  };
+
   document.querySelectorAll('[data-perfil]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const perfil = link.dataset.perfil;
@@ -328,19 +334,13 @@ function initLoginAndNavigation() {
 
       document.dispatchEvent(customEvent);
 
-      if (feedbackBox && link.getAttribute('href')?.startsWith('#')) {
-        event.preventDefault();
-        const labels = {
-          RESPONSAVEL: 'Pais ou responsável',
-          ALUNO: 'Criança ou aluno (com responsável)',
-          PROFISSIONAL: 'Equipe multidisciplinar',
-        };
-        showFormFeedback(
-          feedbackBox,
-          'warning',
-          `Fluxo de pré-cadastro selecionado: ${labels[perfil] || perfil}. Conecte esta rota ao módulo de cadastro quando o back-end estiver ativo.`
-        );
-        feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#')) {
+        const targetRoute = perfilRoutes[perfil];
+        if (targetRoute) {
+          event.preventDefault();
+          window.location.assign(targetRoute);
+        }
       }
     });
   });
@@ -351,4 +351,57 @@ document.addEventListener('DOMContentLoaded', () => {
   initAccessibilityMenu();
   initHeroImageFallback();
   initLoginAndNavigation();
+  initSecureLogoutAndSession();
 });
+
+/**
+ * Intercepta formulários de logout para enviar o cabeçalho CSRF (X-XSRF-TOKEN)
+ * e atualiza a identificação do usuário autenticado no cabeçalho via /api/auth/me.
+ */
+function initSecureLogoutAndSession() {
+  const getCsrfToken = () => {
+    const match = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : null;
+  };
+
+  document.querySelectorAll('form[action="/logout"]').forEach((logoutForm) => {
+    logoutForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const headers = { Accept: 'application/json' };
+      const token = getCsrfToken();
+      if (token) {
+        headers['X-XSRF-TOKEN'] = token;
+      }
+      try {
+        await fetch('/logout', {
+          method: 'POST',
+          headers,
+          credentials: 'same-origin',
+        });
+      } finally {
+        window.location.assign('/index.html');
+      }
+    });
+  });
+
+  const profileNameEl = document.querySelector('.profile-name');
+  const profileRoleEl = document.querySelector('.profile-role');
+  if (profileNameEl || profileRoleEl) {
+    fetch('/api/auth/me', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((user) => {
+        if (!user) return;
+        const roleLabels = {
+          EQUIPE_MULTIDISCIPLINAR: 'Equipe',
+          ADMIN: 'Administrador',
+          PAIS: 'Responsável',
+          CRIANCA: 'Aluno',
+        };
+        if (profileNameEl && user.email) profileNameEl.textContent = user.email.split('@')[0];
+        if (profileRoleEl && user.perfil) profileRoleEl.textContent = roleLabels[user.perfil] || user.perfil;
+      })
+      .catch(() => {
+        // Sem sessão ativa
+      });
+  }
+}

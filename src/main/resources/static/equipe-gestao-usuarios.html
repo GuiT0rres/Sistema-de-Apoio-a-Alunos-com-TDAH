@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CESMAC — Apoio à aprendizagem: gestão de usuários, vínculos e transições de status sem exclusão física.">
+  <title>Gestão de usuários — CESMAC Apoio à aprendizagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-body" data-perfil-requerido="EQUIPE_MULTIDISCIPLINAR,ADMIN">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho Institucional -->
+  <header class="site-header">
+    <div class="header-inner header-inner--fluid">
+      <div class="brand-group">
+        <button
+          type="button"
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Abrir menu de navegação da equipe"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+
+        <a href="index.html" class="brand-link" aria-label="CESMAC Centro Universitário — Página inicial">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="./assets/icons/book-open.svg" alt="" width="24" height="24">
+          </span>
+          <span class="brand-text">
+            <strong class="brand-name">CESMAC</strong>
+            <span class="brand-subtitle">CENTRO UNIVERSITÁRIO</span>
+          </span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="platform-name">Apoio à aprendizagem</span>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="a11y-control">
+          <button type="button" id="a11y-toggle" class="a11y-button" aria-expanded="false" aria-controls="a11y-menu" aria-haspopup="true">
+            <img src="./assets/icons/accessibility.svg" alt="" width="20" height="20" class="a11y-icon" aria-hidden="true">
+            <span>Acessibilidade</span>
+          </button>
+          <div id="a11y-menu" class="a11y-menu" role="dialog" aria-label="Opções de acessibilidade" hidden>
+            <p class="a11y-menu-title">Preferências de leitura</p>
+            <div class="a11y-option">
+              <span id="font-size-label" class="a11y-option-label">Tamanho do texto</span>
+              <div class="a11y-segmented" role="group" aria-labelledby="font-size-label">
+                <button type="button" class="a11y-choice" data-font-size="normal" aria-pressed="true">Padrão</button>
+                <button type="button" class="a11y-choice" data-font-size="large" aria-pressed="false">Maior</button>
+              </div>
+            </div>
+            <div class="a11y-option a11y-option-row">
+              <label for="high-contrast-toggle" class="a11y-option-label">Alto contraste</label>
+              <button type="button" id="high-contrast-toggle" class="a11y-switch" role="switch" aria-checked="false">
+                <span class="a11y-switch-thumb" aria-hidden="true"></span>
+                <span class="sr-only">Alternar alto contraste</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-control">
+          <button type="button" id="profile-menu-toggle" class="profile-trigger" aria-expanded="false" aria-controls="profile-menu" aria-haspopup="true">
+            <img src="./assets/icons/avatar.svg" alt="" width="34" height="34" class="profile-avatar">
+            <span class="profile-identity">
+              <strong class="profile-name">Beatriz Lima</strong>
+              <span class="profile-role">Equipe</span>
+            </span>
+            <img src="./assets/icons/chevron-down.svg" alt="" width="14" height="14" aria-hidden="true">
+          </button>
+          <div id="profile-menu" class="profile-menu" role="menu" aria-label="Menu da conta" hidden>
+            <div class="profile-menu-header">
+              <strong>Beatriz Lima</strong>
+              <span>Psicologia · CRP 15/00000</span>
+            </div>
+            <form action="/logout" method="POST" class="profile-menu-logout">
+              <button type="submit" class="profile-menu-item" role="menuitem">
+                <img src="./assets/icons/log-out.svg" alt="" width="16" height="16" aria-hidden="true">
+                <span>Sair com segurança</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Navegação da equipe multidisciplinar">
+      <p class="sidebar-section-label">ESPAÇO DA EQUIPE</p>
+
+      <nav class="sidebar-nav" aria-label="Módulos da equipe">
+        <a href="equipe-fila-validacao.html" class="sidebar-link">
+          <img src="./assets/icons/clipboard-check.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Validação de cadastros</span>
+        </a>
+        <a href="equipe-atendimentos.html" class="sidebar-link">
+          <img src="./assets/icons/messages-square.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Atendimentos</span>
+        </a>
+        <a href="equipe-gestao-usuarios.html" class="sidebar-link is-active" aria-current="page">
+          <img src="./assets/icons/users-round.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Usuários</span>
+        </a>
+        <a href="equipe-catalogo.html" class="sidebar-link">
+          <img src="./assets/icons/library-big.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Catálogo de materiais</span>
+        </a>
+        <a href="equipe-agendamentos.html" class="sidebar-link">
+          <img src="./assets/icons/agendamentos.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Agendamentos</span>
+        </a>
+        <a href="responsavel-notificacoes.html" class="sidebar-link">
+          <img src="./assets/icons/notificacoes.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Notificações</span>
+        </a>
+        <a href="equipe-guias.html" class="sidebar-link">
+          <img src="./assets/icons/guias-para-pais.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Guias para pais</span>
+        </a>
+      </nav>
+
+      <hr class="sidebar-divider">
+
+      <section class="sidebar-context" aria-label="Contexto de acesso autorizado">
+        <p class="sidebar-section-label">ACESSO AUTORIZADO</p>
+        <p class="sidebar-specialty">Psicologia</p>
+        <p class="sidebar-registry">CRP 15/00000</p>
+        <span class="demo-badge sidebar-role-badge">Equipe multidisciplinar</span>
+      </section>
+
+      <aside class="sidebar-comfort-card" aria-label="Mensagem de acolhimento">
+        <img src="./assets/icons/heart-handshake.svg" alt="" width="20" height="20" aria-hidden="true">
+        <p class="comfort-title">Você não está só.</p>
+        <p class="comfort-text">Cuidado também é escutar com atenção.</p>
+      </aside>
+
+      <form action="/logout" method="POST" class="sidebar-logout-form">
+        <button type="submit" class="sidebar-logout-btn">
+          <img src="./assets/icons/log-out.svg" alt="" width="18" height="18" aria-hidden="true">
+          <span>Sair com segurança</span>
+        </button>
+      </form>
+    </aside>
+
+    <div class="workspace-content-wrap">
+      <main id="conteudo-principal" class="workspace-main">
+        <header class="page-header">
+          <div class="breadcrumb-bar">
+            <nav aria-label="Caminho de navegação" class="breadcrumb">
+              <a href="equipe-fila-validacao.html" class="breadcrumb-link">Equipe</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Usuários</span>
+            </nav>
+            <span class="status-pill is-analysis">Fase 4 • Ana Clara com acesso ativo</span>
+          </div>
+
+          <h1 class="page-title">Pessoas e vínculos</h1>
+          <p class="page-subtitle">
+            Consulte cadastros e faça apenas as alterações permitidas pelo seu perfil de acesso.
+          </p>
+        </header>
+
+        <!-- Filtros de Pesquisa (Spec 0002: nome, CPF, e-mail, registro, ano, especialidade, status) -->
+        <section class="flow-card" aria-labelledby="sec-buscar-usuarios">
+          <div class="flow-card-header">
+            <h2 id="sec-buscar-usuarios" class="flow-card-title">Buscar usuários</h2>
+          </div>
+
+          <form id="busca-usuarios-form" class="analysis-column">
+            <div class="users-filter-row1">
+              <div class="form-group">
+                <label for="usr-busca" class="form-label">Nome, CPF ou e-mail</label>
+                <div class="search-input-wrap">
+                  <img src="./assets/icons/search.svg" alt="" width="18" height="18" class="search-input-icon" aria-hidden="true">
+                  <input type="search" id="usr-busca" class="form-input form-input--with-icon" placeholder="Buscar identificação ou e-mail">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="usr-registro" class="form-label">Registro profissional</label>
+                <input type="text" id="usr-registro" class="form-input" placeholder="Conselho ou número">
+              </div>
+
+              <div class="form-group">
+                <label for="usr-perfil" class="form-label">Perfil de acesso</label>
+                <select id="usr-perfil" class="form-input form-select">
+                  <option value="ALL">Todos os perfis</option>
+                  <option value="CRIANCA">Aluno</option>
+                  <option value="PAIS">Responsável</option>
+                  <option value="EQUIPE_MULTIDISCIPLINAR">Equipe</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="users-filter-row2">
+              <div class="form-group">
+                <label for="usr-ano" class="form-label">Ano escolar</label>
+                <select id="usr-ano" class="form-input form-select">
+                  <option value="ALL">Todos • 5º ao 9º</option>
+                  <option value="5">5º ano</option>
+                  <option value="6">6º ano</option>
+                  <option value="7">7º ano</option>
+                  <option value="8">8º ano</option>
+                  <option value="9">9º ano</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="usr-status" class="form-label">Status da conta</label>
+                <select id="usr-status" class="form-input form-select">
+                  <option value="ALL">Todos os status</option>
+                  <option value="1">Pendente de Aprovação</option>
+                  <option value="2">Ativo</option>
+                  <option value="3">Suspenso</option>
+                  <option value="4">Cancelado</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="usr-especialidade" class="form-label">Especialidade</label>
+                <select id="usr-especialidade" class="form-input form-select">
+                  <option value="ALL">Todas as especialidades</option>
+                  <option value="1">Psicólogo</option>
+                  <option value="2">Pediatra</option>
+                  <option value="3">Outros Especialistas</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-primary btn-primary--compact">Buscar usuários</button>
+              <button type="button" id="btn-limpar-usuarios" class="btn-secondary">Limpar filtros</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Tabela + Painel de Detalhes -->
+        <div class="users-split-grid">
+          <section class="flow-card" aria-labelledby="sec-usuarios-lista">
+            <div class="flow-card-header">
+              <h2 id="sec-usuarios-lista" class="flow-card-title">Usuários cadastrados</h2>
+              <p id="usuarios-subtitulo" class="flow-card-subtitle">Carregando registros do banco de dados…</p>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Perfil</th>
+                    <th scope="col">Ano</th>
+                    <th scope="col">Status da conta</th>
+                    <th scope="col">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="usuarios-tbody">
+                  <tr>
+                    <td colspan="5">Carregando usuários cadastrados…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="field-hint">
+              Alunos: nome, ano e status. Responsáveis: nome, CPF e e-mail. Profissionais: nome, CPF, registro, especialidade e status. Alteração profissional restrita a administradores; o próprio profissional edita apenas contato.
+            </p>
+          </section>
+
+          <aside class="analysis-column" aria-label="Detalhes do usuário selecionado">
+            <section class="flow-card">
+              <div class="flow-card-header">
+                <h2 id="detalhe-usuario-nome" class="flow-card-title">Mariana Oliveira Santos</h2>
+                <p id="detalhe-usuario-meta" class="flow-card-subtitle">Perfil Responsável • ID R-001</p>
+              </div>
+
+              <div>
+                <span id="detalhe-usuario-status" class="status-pill is-active">Ativo</span>
+              </div>
+
+              <div id="detalhe-vinculo-bloco" class="status-summary-item">
+                <p class="summary-kicker">ALUNA ATIVA VINCULADA</p>
+                <p class="summary-value">Ana Clara Santos • ID A-014</p>
+                <p class="flow-card-subtitle">6º ano • conta Ativa</p>
+                <p class="flow-card-subtitle">Vínculo confirmado com a responsável</p>
+              </div>
+
+              <form id="editar-usuario-form" action="/api/equipe/usuarios/1/contato" method="POST" class="analysis-column" novalidate>
+                <div class="form-group">
+                  <label for="detalhe-usuario-email" class="form-label">E-mail de contato</label>
+                  <input
+                    type="email"
+                    id="detalhe-usuario-email"
+                    name="email"
+                    class="form-input"
+                    required
+                    placeholder="contato@exemplo.com"
+                  >
+                </div>
+
+                <div id="usuario-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+                <button type="submit" class="btn-primary btn-primary--compact">
+                  Salvar contato autorizado
+                </button>
+              </form>
+
+              <div class="user-detail-actions">
+                <button
+                  type="button"
+                  id="btn-suspender-usuario"
+                  class="btn-secondary btn-muted-disabled"
+                  disabled
+                >
+                  Suspender
+                </button>
+                <button
+                  type="button"
+                  id="btn-cancelar-usuario"
+                  class="btn-secondary btn-muted-disabled"
+                  disabled
+                >
+                  Cancelar conta
+                </button>
+              </div>
+
+              <p id="detalhe-inativacao-msg" class="field-hint">
+                Inativação bloqueada: há uma aluna ativa vinculada. Suspensão ou cancelamento do responsável só é permitido sem alunos ativos vinculados. Os registros são preservados.
+              </p>
+            </section>
+
+            <section class="flow-card" aria-labelledby="sec-hist-usuario">
+              <div class="flow-card-header">
+                <h2 id="sec-hist-usuario" class="flow-card-title">Histórico de alterações</h2>
+              </div>
+
+              <ol class="timeline-list">
+                <li class="timeline-item">
+                  <span class="timeline-marker" aria-hidden="true">
+                    <img src="./assets/icons/history.svg" alt="" width="14" height="14">
+                  </span>
+                  <div>
+                    <p class="timeline-title">E-mail de contato confirmado</p>
+                    <p class="timeline-meta">Mariana Santos • 10/11/2026 · 15:20</p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-marker" aria-hidden="true">
+                    <img src="./assets/icons/history.svg" alt="" width="14" height="14">
+                  </span>
+                  <div>
+                    <p class="timeline-title">Vínculo com aluna criado</p>
+                    <p class="timeline-meta">Mariana Santos • 04/11/2026 · 16:20</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="workspace-footer">
+          <p class="footer-note">Cesmac • Educação inclusiva, com acolhimento e respeito.</p>
+          <nav class="footer-links" aria-label="Links institucionais">
+            <a href="#privacidade" class="footer-link">Privacidade e proteção de dados</a>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <a href="#ajuda" class="footer-link">Ajuda</a>
+          </nav>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/editar-guia.js" defer></script>
+  <script src="js/lote1-cadastros.js" defer></script>
+</body>
+</html>

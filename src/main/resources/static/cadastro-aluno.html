@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CESMAC — Apoio à aprendizagem: cadastro do aluno (5º ao 9º ano) e envio dos três documentos obrigatórios em PDF.">
+  <title>Cadastro do aluno e documentos — CESMAC Apoio à aprendizagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-body" data-perfil-requerido="PAIS,EQUIPE_MULTIDISCIPLINAR">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho Institucional -->
+  <header class="site-header">
+    <div class="header-inner header-inner--fluid">
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" aria-label="CESMAC Centro Universitário — Página inicial">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="./assets/icons/book-open.svg" alt="" width="24" height="24">
+          </span>
+          <span class="brand-text">
+            <strong class="brand-name">CESMAC</strong>
+            <span class="brand-subtitle">CENTRO UNIVERSITÁRIO</span>
+          </span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="platform-name">Apoio à aprendizagem</span>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="a11y-control">
+          <button
+            type="button"
+            id="a11y-toggle"
+            class="a11y-button"
+            aria-expanded="false"
+            aria-controls="a11y-menu"
+            aria-haspopup="true"
+          >
+            <img src="./assets/icons/accessibility.svg" alt="" width="20" height="20" class="a11y-icon" aria-hidden="true">
+            <span>Acessibilidade</span>
+          </button>
+
+          <div id="a11y-menu" class="a11y-menu" role="dialog" aria-label="Opções de acessibilidade" hidden>
+            <p class="a11y-menu-title">Preferências de leitura</p>
+            <div class="a11y-option">
+              <span id="font-size-label" class="a11y-option-label">Tamanho do texto</span>
+              <div class="a11y-segmented" role="group" aria-labelledby="font-size-label">
+                <button type="button" class="a11y-choice" data-font-size="normal" aria-pressed="true">Padrão</button>
+                <button type="button" class="a11y-choice" data-font-size="large" aria-pressed="false">Maior</button>
+              </div>
+            </div>
+            <div class="a11y-option a11y-option-row">
+              <label for="high-contrast-toggle" class="a11y-option-label">Alto contraste</label>
+              <button type="button" id="high-contrast-toggle" class="a11y-switch" role="switch" aria-checked="false">
+                <span class="a11y-switch-thumb" aria-hidden="true"></span>
+                <span class="sr-only">Alternar alto contraste</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="onboarding-flow">
+    <!-- Coluna de Orientação e Etapas -->
+    <aside class="onboarding-rail" aria-label="Etapas do cadastro com responsável">
+      <a href="index.html" class="rail-back-link">← Voltar para o acesso</a>
+
+      <div>
+        <h2 class="rail-intro-title">Um caminho de apoio começa aqui.</h2>
+        <p class="rail-intro-text">Vamos cuidar de cada etapa com você, no seu tempo.</p>
+      </div>
+
+      <ol class="stepper-list" aria-label="Progresso do cadastro">
+        <li class="stepper-item">
+          <span class="stepper-badge" aria-hidden="true">1</span>
+          <span class="stepper-label">Dados do responsável</span>
+        </li>
+        <li class="stepper-item is-active" aria-current="step">
+          <span class="stepper-badge" aria-hidden="true">2</span>
+          <span class="stepper-label">Aluno e documentos</span>
+        </li>
+        <li class="stepper-item">
+          <span class="stepper-badge" aria-hidden="true">3</span>
+          <span class="stepper-label">Análise e liberação</span>
+        </li>
+      </ol>
+
+      <div class="rail-callout" role="note">
+        <img src="./assets/icons/shield-check.svg" alt="" width="21" height="21" aria-hidden="true">
+        <div>
+          <p class="rail-callout-title">Acesso sujeito à validação</p>
+          <p class="rail-callout-text">O vínculo e os documentos serão conferidos pela equipe autorizada.</p>
+        </div>
+      </div>
+
+      <a href="#ajuda-cadastro" class="rail-back-link">Precisa de ajuda com o cadastro?</a>
+    </aside>
+
+    <!-- Formulário de Cadastro do Aluno e Documentos (RF001 / RF004) -->
+    <section class="onboarding-main" aria-labelledby="aluno-page-title">
+      <header>
+        <p class="flow-kicker">CADASTRO COM RESPONSÁVEL</p>
+        <h1 id="aluno-page-title" class="flow-title">Agora, vamos conhecer o aluno</h1>
+        <p class="flow-subtitle">
+          Área exclusiva do responsável ou da equipe autorizada. O perfil Aluno não altera cadastro nem documentos.
+        </p>
+      </header>
+
+      <div class="alert-banner alert-banner--teal" role="region" aria-label="Responsável vinculado">
+        <img src="./assets/icons/users-round.svg" alt="" width="21" height="21" aria-hidden="true">
+        <div>
+          <p id="resp-vinculado-nome" class="alert-banner-title">Responsável vinculado</p>
+          <p id="resp-vinculado-detalhe" class="alert-banner-text">
+            Preencha os dados do aluno e anexe os três documentos obrigatórios em PDF.
+          </p>
+        </div>
+      </div>
+
+      <form
+        id="cadastro-aluno-form"
+        class="onboarding-main"
+        action="/api/cadastro/aluno"
+        method="POST"
+        enctype="multipart/form-data"
+        novalidate
+      >
+        <input type="hidden" id="aluno-responsavel-id" name="responsavelId" value="1">
+        <section class="flow-card" aria-labelledby="sec-dados-aluno">
+          <div class="flow-card-header">
+            <h2 id="sec-dados-aluno" class="flow-card-title">Dados do aluno</h2>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="aluno-nome" class="form-label">Nome completo *</label>
+              <input
+                type="text"
+                id="aluno-nome"
+                name="nome"
+                class="form-input"
+                maxlength="160"
+                required
+                placeholder="Ex.: Ana Clara Santos"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="aluno-nascimento" class="form-label">Data de nascimento *</label>
+              <input
+                type="text"
+                id="aluno-nascimento"
+                name="dataNascimento"
+                class="form-input"
+                data-mask="date"
+                inputmode="numeric"
+                maxlength="10"
+                required
+                placeholder="dd/mm/aaaa"
+              >
+            </div>
+          </div>
+
+          <div class="form-row-2--equal">
+            <div class="form-group">
+              <label for="aluno-ano" class="form-label">Ano escolar *</label>
+              <select id="aluno-ano" name="anoEscolar" class="form-input form-select" required>
+                <option value="" selected disabled>Selecione...</option>
+                <option value="5">5º ano</option>
+                <option value="6">6º ano</option>
+                <option value="7">7º ano</option>
+                <option value="8">8º ano</option>
+                <option value="9">9º ano</option>
+              </select>
+              <p class="field-hint">Opções disponíveis: 5º, 6º, 7º, 8º ou 9º ano.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="aluno-email-resp" class="form-label">E-mail do responsável *</label>
+              <input
+                type="email"
+                id="aluno-email-resp"
+                class="form-input form-input--readonly"
+                placeholder="Preenchido pelo vínculo do responsável"
+                readonly
+                aria-readonly="true"
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="flow-card" aria-labelledby="sec-documentos">
+          <div class="flow-card-header">
+            <h2 id="sec-documentos" class="flow-card-title">Documentos obrigatórios</h2>
+            <p class="flow-card-subtitle">
+              Três PDFs obrigatórios. Acesso autenticado e restrito à equipe autorizada; documentos não ficam disponíveis por links públicos.
+            </p>
+          </div>
+
+          <!-- Documento 1: Histórico Escolar -->
+          <div class="doc-upload-row is-missing" data-doc-received="false">
+            <img src="./assets/icons/file-up.svg" alt="" width="24" height="24" aria-hidden="true">
+            <div class="doc-upload-info">
+              <p class="doc-upload-title">Histórico Escolar *</p>
+              <p class="doc-upload-meta">Nenhum arquivo enviado</p>
+            </div>
+            <span class="status-pill is-pending">Faltante</span>
+            <input
+              type="file"
+              id="doc-historico"
+              name="historicoEscolar"
+              accept=".pdf,application/pdf"
+              class="sr-only doc-file-input"
+            >
+            <button type="button" class="btn-secondary" data-upload-trigger="doc-historico">
+              Enviar PDF
+            </button>
+          </div>
+
+          <!-- Documento 2: Laudo Psicológico -->
+          <div class="doc-upload-row is-missing" data-doc-received="false">
+            <img src="./assets/icons/file-up.svg" alt="" width="24" height="24" aria-hidden="true">
+            <div class="doc-upload-info">
+              <p class="doc-upload-title">Laudo Psicológico *</p>
+              <p class="doc-upload-meta">Nenhum arquivo enviado</p>
+            </div>
+            <span class="status-pill is-pending">Faltante</span>
+            <input
+              type="file"
+              id="doc-laudo"
+              name="laudoPsicologico"
+              accept=".pdf,application/pdf"
+              class="sr-only doc-file-input"
+            >
+            <button type="button" class="btn-secondary" data-upload-trigger="doc-laudo">
+              Enviar PDF
+            </button>
+          </div>
+
+          <!-- Documento 3: Relatório Psicológico de Orientação -->
+          <div class="doc-upload-row is-missing" data-doc-received="false">
+            <img src="./assets/icons/file-up.svg" alt="" width="24" height="24" aria-hidden="true">
+            <div class="doc-upload-info">
+              <p class="doc-upload-title">Relatório Psicológico de Orientação *</p>
+              <p class="doc-upload-meta">Nenhum arquivo enviado</p>
+            </div>
+            <span class="status-pill is-pending">Faltante</span>
+            <input
+              type="file"
+              id="doc-relatorio"
+              name="relatorioPsicologicoOrientacao"
+              accept=".pdf,application/pdf"
+              class="sr-only doc-file-input"
+            >
+            <button type="button" class="btn-secondary" data-upload-trigger="doc-relatorio">
+              Enviar PDF
+            </button>
+          </div>
+        </section>
+
+        <div class="status-summary-grid">
+          <div class="status-summary-item">
+            <p class="summary-kicker">STATUS DA CONTA</p>
+            <span class="status-pill is-pending">Pendente de Aprovação</span>
+          </div>
+          <div class="status-summary-item">
+            <p class="summary-kicker">ETAPA DOCUMENTAL</p>
+            <p id="etapa-documental-texto" class="summary-value">Aguardando documentos • 2 de 3 recebidos</p>
+          </div>
+        </div>
+
+        <div class="alert-banner alert-banner--warning" role="note">
+          <img src="./assets/icons/info.svg" alt="" width="21" height="21" aria-hidden="true">
+          <div>
+            <p class="alert-banner-title">Falta só o relatório de orientação</p>
+            <p class="alert-banner-text">
+              Você pode salvar e voltar depois. O envio para análise ficará disponível quando os três PDFs estiverem completos.
+            </p>
+          </div>
+        </div>
+
+        <div id="aluno-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="flow-actions-bar">
+          <button type="button" id="btn-salvar-parcial" class="btn-secondary">
+            Salvar e continuar depois
+          </button>
+          <button
+            type="submit"
+            id="btn-enviar-analise"
+            class="btn-primary btn-primary--compact btn-primary--locked"
+            disabled
+          >
+            <img src="./assets/icons/lock-keyhole.svg" alt="" width="18" height="18" aria-hidden="true">
+            <span>Enviar para análise</span>
+          </button>
+        </div>
+      </form>
+
+      <footer class="workspace-footer">
+        <p class="footer-note">Cesmac • Educação inclusiva, com acolhimento e respeito.</p>
+        <nav class="footer-links" aria-label="Links institucionais">
+          <a href="#privacidade" class="footer-link">Privacidade e proteção de dados</a>
+          <span class="footer-separator" aria-hidden="true">·</span>
+          <a href="#ajuda" class="footer-link">Ajuda</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/lote1-cadastros.js" defer></script>
+</body>
+</html>

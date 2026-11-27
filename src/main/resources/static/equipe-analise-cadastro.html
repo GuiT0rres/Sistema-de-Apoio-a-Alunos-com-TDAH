@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CESMAC — Apoio à aprendizagem: análise documental e parecer de homologação pela equipe multidisciplinar (RF004).">
+  <title>Análise do cadastro — CESMAC Apoio à aprendizagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-body" data-perfil-requerido="EQUIPE_MULTIDISCIPLINAR">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho Institucional -->
+  <header class="site-header">
+    <div class="header-inner header-inner--fluid">
+      <div class="brand-group">
+        <button
+          type="button"
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Abrir menu de navegação da equipe"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+
+        <a href="index.html" class="brand-link" aria-label="CESMAC Centro Universitário — Página inicial">
+          <span class="brand-icon" aria-hidden="true">
+            <img src="./assets/icons/book-open.svg" alt="" width="24" height="24">
+          </span>
+          <span class="brand-text">
+            <strong class="brand-name">CESMAC</strong>
+            <span class="brand-subtitle">CENTRO UNIVERSITÁRIO</span>
+          </span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="platform-name">Apoio à aprendizagem</span>
+      </div>
+
+      <div class="header-actions">
+
+        <div class="a11y-control">
+          <button type="button" id="a11y-toggle" class="a11y-button" aria-expanded="false" aria-controls="a11y-menu" aria-haspopup="true">
+            <img src="./assets/icons/accessibility.svg" alt="" width="20" height="20" class="a11y-icon" aria-hidden="true">
+            <span>Acessibilidade</span>
+          </button>
+          <div id="a11y-menu" class="a11y-menu" role="dialog" aria-label="Opções de acessibilidade" hidden>
+            <p class="a11y-menu-title">Preferências de leitura</p>
+            <div class="a11y-option">
+              <span id="font-size-label" class="a11y-option-label">Tamanho do texto</span>
+              <div class="a11y-segmented" role="group" aria-labelledby="font-size-label">
+                <button type="button" class="a11y-choice" data-font-size="normal" aria-pressed="true">Padrão</button>
+                <button type="button" class="a11y-choice" data-font-size="large" aria-pressed="false">Maior</button>
+              </div>
+            </div>
+            <div class="a11y-option a11y-option-row">
+              <label for="high-contrast-toggle" class="a11y-option-label">Alto contraste</label>
+              <button type="button" id="high-contrast-toggle" class="a11y-switch" role="switch" aria-checked="false">
+                <span class="a11y-switch-thumb" aria-hidden="true"></span>
+                <span class="sr-only">Alternar alto contraste</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-control">
+          <button type="button" id="profile-menu-toggle" class="profile-trigger" aria-expanded="false" aria-controls="profile-menu" aria-haspopup="true">
+            <img src="./assets/icons/avatar.svg" alt="" width="34" height="34" class="profile-avatar">
+            <span class="profile-identity">
+              <strong class="profile-name">Beatriz Lima</strong>
+              <span class="profile-role">Equipe</span>
+            </span>
+            <img src="./assets/icons/chevron-down.svg" alt="" width="14" height="14" aria-hidden="true">
+          </button>
+          <div id="profile-menu" class="profile-menu" role="menu" aria-label="Menu da conta" hidden>
+            <div class="profile-menu-header">
+              <strong>Beatriz Lima</strong>
+              <span>Psicologia · CRP 15/00000</span>
+            </div>
+            <form action="/logout" method="POST" class="profile-menu-logout">
+              <button type="submit" class="profile-menu-item" role="menuitem">
+                <img src="./assets/icons/log-out.svg" alt="" width="16" height="16" aria-hidden="true">
+                <span>Sair com segurança</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-shell">
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Navegação da equipe multidisciplinar">
+      <p class="sidebar-section-label">ESPAÇO DA EQUIPE</p>
+
+      <nav class="sidebar-nav" aria-label="Módulos da equipe">
+        <a href="equipe-fila-validacao.html" class="sidebar-link is-active" aria-current="page">
+          <img src="./assets/icons/clipboard-check.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Validação de cadastros</span>
+        </a>
+        <a href="equipe-atendimentos.html" class="sidebar-link">
+          <img src="./assets/icons/messages-square.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Atendimentos</span>
+        </a>
+        <a href="equipe-gestao-usuarios.html" class="sidebar-link">
+          <img src="./assets/icons/users-round.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Usuários</span>
+        </a>
+        <a href="equipe-catalogo.html" class="sidebar-link">
+          <img src="./assets/icons/library-big.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Catálogo de materiais</span>
+        </a>
+        <a href="equipe-agendamentos.html" class="sidebar-link">
+          <img src="./assets/icons/agendamentos.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Agendamentos</span>
+        </a>
+        <a href="responsavel-notificacoes.html" class="sidebar-link">
+          <img src="./assets/icons/notificacoes.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Notificações</span>
+        </a>
+        <a href="equipe-guias.html" class="sidebar-link">
+          <img src="./assets/icons/guias-para-pais.svg" alt="" width="20" height="20" aria-hidden="true">
+          <span>Guias para pais</span>
+        </a>
+      </nav>
+
+      <hr class="sidebar-divider">
+
+      <section class="sidebar-context" aria-label="Contexto de acesso autorizado">
+        <p class="sidebar-section-label">ACESSO AUTORIZADO</p>
+        <p class="sidebar-specialty">Psicologia</p>
+        <p class="sidebar-registry">CRP 15/00000</p>
+        <span class="demo-badge sidebar-role-badge">Equipe multidisciplinar</span>
+      </section>
+
+      <aside class="sidebar-comfort-card" aria-label="Mensagem de acolhimento">
+        <img src="./assets/icons/heart-handshake.svg" alt="" width="20" height="20" aria-hidden="true">
+        <p class="comfort-title">Você não está só.</p>
+        <p class="comfort-text">Cuidado também é escutar com atenção.</p>
+      </aside>
+
+      <form action="/logout" method="POST" class="sidebar-logout-form">
+        <button type="submit" class="sidebar-logout-btn">
+          <img src="./assets/icons/log-out.svg" alt="" width="18" height="18" aria-hidden="true">
+          <span>Sair com segurança</span>
+        </button>
+      </form>
+    </aside>
+
+    <div class="workspace-content-wrap">
+      <main id="conteudo-principal" class="workspace-main">
+        <header class="page-header">
+          <div class="breadcrumb-bar">
+            <nav aria-label="Caminho de navegação" class="breadcrumb">
+              <a href="equipe-fila-validacao.html" class="breadcrumb-link">Equipe</a>
+              <span aria-hidden="true">/</span>
+              <a href="equipe-fila-validacao.html" class="breadcrumb-link">Validação de cadastros</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Análise</span>
+            </nav>
+            <span class="status-pill is-analysis">Fase 3 • conferência final em 06/11</span>
+          </div>
+
+          <h1 class="page-title">Análise do cadastro de Ana Clara</h1>
+          <p class="page-subtitle">
+            Confira o vínculo, consulte os documentos e registre um parecer fundamentado.
+          </p>
+        </header>
+
+        <!-- Resumo do Aluno e Status -->
+        <section class="analysis-top-grid" aria-label="Resumo do cadastro em análise">
+          <article class="flow-card">
+            <div class="flow-card-header">
+              <h2 id="analise-aluno-nome" class="flow-card-title">Carregando cadastro...</h2>
+              <p id="analise-aluno-meta" class="flow-card-subtitle">—</p>
+            </div>
+            <div class="bond-row">
+              <img src="./assets/icons/users-round.svg" alt="" width="24" height="24" aria-hidden="true">
+              <div>
+                <p id="analise-resp-nome" class="bond-name">—</p>
+                <p id="analise-resp-contato" class="bond-contact">—</p>
+              </div>
+            </div>
+          </article>
+
+          <aside class="flow-card" aria-label="Status atual da solicitação">
+            <div class="status-summary-item">
+              <p class="summary-kicker">STATUS DA CONTA</p>
+              <span id="analise-status-conta" class="status-pill is-pending">Pendente de Aprovação</span>
+            </div>
+            <div class="doc-status-inline">
+              <span>Documentos:</span>
+              <span id="analise-etapa-doc" class="status-pill is-analysis">Em análise</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Documentos, Parecer e Trilha de Auditoria -->
+        <div class="analysis-main-grid">
+          <div class="analysis-column">
+            <!-- Documentos em Custódia Privada (RS002 / ADR 0003) -->
+            <section class="flow-card" aria-labelledby="sec-docs-cadastro">
+              <div class="flow-card-header">
+                <h2 id="sec-docs-cadastro" class="flow-card-title">Documentos do cadastro</h2>
+                <p id="analise-data-submissao" class="flow-card-subtitle">Consulta autenticada e restrita à equipe autorizada.</p>
+              </div>
+
+              <div class="doc-upload-row is-locked">
+                <img src="./assets/icons/file-lock-2.svg" alt="" width="23" height="23" aria-hidden="true">
+                <div class="doc-upload-info">
+                  <p class="doc-upload-title">Histórico Escolar</p>
+                  <p class="doc-upload-meta is-approved">Documento privado em custódia autenticada</p>
+                </div>
+                <a id="doc-link-historico" href="/arquivos/documentos/14/historico" class="btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="Visualizar Histórico Escolar via streaming autenticado">
+                  Visualizar
+                </a>
+              </div>
+
+              <div class="doc-upload-row is-locked">
+                <img src="./assets/icons/file-lock-2.svg" alt="" width="23" height="23" aria-hidden="true">
+                <div class="doc-upload-info">
+                  <p class="doc-upload-title">Laudo Psicológico</p>
+                  <p class="doc-upload-meta is-approved">Documento privado em custódia autenticada</p>
+                </div>
+                <a id="doc-link-laudo" href="/arquivos/documentos/14/laudo" class="btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="Visualizar Laudo Psicológico via streaming autenticado">
+                  Visualizar
+                </a>
+              </div>
+
+              <div class="doc-upload-row is-locked">
+                <img src="./assets/icons/file-lock-2.svg" alt="" width="23" height="23" aria-hidden="true">
+                <div class="doc-upload-info">
+                  <p class="doc-upload-title">Relatório Psicológico de Orientação</p>
+                  <p class="doc-upload-meta is-approved">Documento privado em custódia autenticada</p>
+                </div>
+                <a id="doc-link-relatorio" href="/arquivos/documentos/14/relatorio" class="btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="Visualizar Relatório Psicológico de Orientação via streaming autenticado">
+                  Visualizar
+                </a>
+              </div>
+
+              <div class="reevaluation-row">
+                <p class="reevaluation-note">
+                  Documentos aprovados não podem ser alterados. Se houver necessidade de correção:
+                </p>
+                <button type="button" id="btn-solicitar-reavaliacao" class="btn-secondary">
+                  Solicitar reavaliação
+                </button>
+              </div>
+            </section>
+
+            <!-- Parecer e Decisão (RF004) -->
+            <section class="flow-card" aria-labelledby="sec-parecer">
+              <div class="flow-card-header">
+                <h2 id="sec-parecer" class="flow-card-title">Parecer e decisão</h2>
+              </div>
+
+              <form id="parecer-form" action="/api/equipe/validacoes/14/decisao" method="POST" class="analysis-column" novalidate>
+                <div class="form-group">
+                  <label for="parecer-validacao" class="form-label">Parecer fundamentado *</label>
+                  <textarea
+                    id="parecer-validacao"
+                    name="parecerValidacao"
+                    class="form-input form-textarea"
+                    placeholder="Descreva a conferência dos documentos obrigatórios e a justificativa da decisão..."
+                    required
+                  ></textarea>
+                  <p class="field-hint">
+                    Obrigatório para aprovar ou rejeitar. Na rejeição, descreva o motivo e o que precisa ser corrigido.
+                  </p>
+                </div>
+
+                <div class="alert-banner alert-banner--success" role="note">
+                  <img src="./assets/icons/info-green.svg" alt="" width="21" height="21" aria-hidden="true">
+                  <div>
+                    <p class="alert-banner-title">A aprovação libera o acesso</p>
+                    <p class="alert-banner-text">
+                      Ao confirmar, a conta passa de Pendente de Aprovação para Ativo. O parecer ficará no histórico com seu nome, data e hora.
+                    </p>
+                  </div>
+                </div>
+
+                <div id="analise-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+                <div class="decision-actions">
+                  <button type="button" id="btn-rejeitar-cadastro" class="btn-secondary btn-danger-outline">
+                    Rejeitar com justificativa
+                  </button>
+                  <button type="submit" id="btn-aprovar-cadastro" class="btn-primary btn-primary--compact">
+                    <img src="./assets/icons/check.svg" alt="" width="18" height="18" aria-hidden="true">
+                    <span>Aprovar cadastro</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Rastreabilidade e Sigilo -->
+          <aside class="analysis-column" aria-label="Rastreabilidade e segurança documental">
+            <section class="flow-card" aria-labelledby="sec-historico-cadastro">
+              <div class="flow-card-header">
+                <h2 id="sec-historico-cadastro" class="flow-card-title">Histórico do cadastro</h2>
+              </div>
+
+              <ol class="timeline-list">
+                <li class="timeline-item">
+                  <span class="timeline-marker" aria-hidden="true">
+                    <img src="./assets/icons/history.svg" alt="" width="14" height="14">
+                  </span>
+                  <div>
+                    <p class="timeline-title">Documentos aprovados na conferência</p>
+                    <p class="timeline-meta">Beatriz Lima • 06/11/2026 · 09:10</p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-marker" aria-hidden="true">
+                    <img src="./assets/icons/history.svg" alt="" width="14" height="14">
+                  </span>
+                  <div>
+                    <p class="timeline-title">Envio completo recebido</p>
+                    <p class="timeline-meta">Mariana Santos • 05/11/2026 · 08:42</p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-marker" aria-hidden="true">
+                    <img src="./assets/icons/history.svg" alt="" width="14" height="14">
+                  </span>
+                  <div>
+                    <p class="timeline-title">Cadastro e vínculo salvos</p>
+                    <p class="timeline-meta">Mariana Santos • 04/11/2026 · 16:20</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <div class="alert-banner alert-banner--teal" role="note">
+              <img src="./assets/icons/lock-keyhole-teal.svg" alt="" width="21" height="21" aria-hidden="true">
+              <div>
+                <p class="alert-banner-title">Acesso restrito</p>
+                <p class="alert-banner-text">
+                  Consulte os arquivos apenas para esta análise. Não compartilhe cópias fora do ambiente de apoio.
+                </p>
+              </div>
+            </div>
+
+            <p class="field-hint">
+              Nesta etapa, os documentos já foram conferidos. A decisão sobre a conta ainda não foi registrada.
+            </p>
+          </aside>
+        </div>
+
+        <footer class="workspace-footer">
+          <p class="footer-note">Cesmac • Educação inclusiva, com acolhimento e respeito.</p>
+          <nav class="footer-links" aria-label="Links institucionais">
+            <a href="#privacidade" class="footer-link">Privacidade e proteção de dados</a>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <a href="#ajuda" class="footer-link">Ajuda</a>
+          </nav>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/editar-guia.js" defer></script>
+  <script src="js/lote1-cadastros.js" defer></script>
+</body>
+</html>
